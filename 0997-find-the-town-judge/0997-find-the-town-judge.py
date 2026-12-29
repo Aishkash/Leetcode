@@ -1,23 +1,13 @@
 class Solution(object):
     def findJudge(self, n, trust):
-        if n==1:
-            return 1
-        judge=set()
+        degree = [0] * (n + 1)
 
-        for a,b in trust:
-            judge.add(a)
-        ans=0
-        for a,b in trust:
-            if b not in judge:
-                ans= b
-        if ans==0:
-            return -1
-        count=0
-        for a,b in trust:
-            if b==ans:
-                count+=1
-        
-        if count==(n-1):
-            return ans
+        for a, b in trust:
+            degree[a] -= 1
+            degree[b] += 1
+
+        for i in range(1, n + 1):
+            if degree[i] == n - 1:
+                return i
+
         return -1
-        
